@@ -104,7 +104,7 @@ def variable(
 
 def definitions() -> list[dict[str, object]]:
     oov2_refs = f"{UMA_OOV2_SOURCE}; {UMA_DOCS}"
-    dvm_refs = f"{UMA_DVM_SOURCE}; {ROOT / 'reports/contract_semantics_audit.md'}"
+    dvm_refs = f"{UMA_DVM_SOURCE}; reports/contract_semantics_audit.md"
     return [
         variable(
             "episode_id", "identity", "H(protocol || chain_id || native_unit_id || actor_role)",
@@ -372,7 +372,7 @@ def definitions() -> list[dict[str, object]]:
             "uma_polygon_ethereum_grade_a_links.cross_chain_match_grade and exact hash/ancillary checks",
             "terminal_only", "cross_chain_link", "U means unresolved and must not be treated as a negative match.",
             "Grade A requires exact child request id, parent request id, identifier/time and ancillary match.",
-            f"{dvm_refs}; {ROOT / 'reports/polygon_uma_qc.md'}",
+            f"{dvm_refs}; reports/polygon_uma_qc.md",
             "A correct technical link does not create independent truth for the resolved value.",
             "complete", "uma_polygon_ethereum_grade_a_links",
         ),
