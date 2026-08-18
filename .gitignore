@@ -240,6 +240,7 @@ data/raw/*
 # Local analyses, reports, paper sources, and rendered assets are not part of
 # the code-only real-release branch.
 analysis_outputs/
+release/huggingface/
 reports/
 paper/
 tables/

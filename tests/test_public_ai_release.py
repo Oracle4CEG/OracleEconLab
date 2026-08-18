@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data/source_records/uma_public_ai_demo_cases.json"
 SCRIPT = ROOT / "scripts/applications/trustworthy_ai/run_public_source_demo.py"
+PUBLISHER = ROOT / "scripts/release/publish_huggingface.py"
 
 
 class PublicAiReleaseTests(unittest.TestCase):
@@ -68,6 +69,14 @@ class PublicAiReleaseTests(unittest.TestCase):
     def test_portable_live_and_offline_cli_options_are_present(self) -> None:
         for option in ["--registry", "--offline", "--snapshot", "--output"]:
             self.assertIn(option, self.script)
+
+    def test_huggingface_publisher_is_public_and_does_not_embed_credentials(self) -> None:
+        text = PUBLISHER.read_text(encoding="utf-8")
+        self.assertIn("private=False", text)
+        self.assertIn("--check-only", text)
+        self.assertIn("anonymous public-read verification failed", text)
+        self.assertNotIn("HF_TOKEN", text)
+        self.assertNotIn("token=", text)
 
 
 if __name__ == "__main__":

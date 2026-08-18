@@ -92,6 +92,19 @@ python scripts/applications/trustworthy_ai/run_public_source_demo.py \
   --output data/applications/trustworthy_ai_public_source_demo
 ```
 
+Maintainers can validate and publish a locally built companion dataset without
+placing credentials in the repository:
+
+```bash
+python scripts/release/publish_huggingface.py --check-only
+hf auth login
+python scripts/release/publish_huggingface.py
+```
+
+The publisher verifies every checksum, scans text and compressed evidence for
+credentials/local paths, creates a public dataset repository, and confirms
+anonymous reads of the uploaded card and metadata.
+
 | Public-demo result | Value |
 |---|---:|
 | Reconstructed Grade-A episodes | 64/64 |
