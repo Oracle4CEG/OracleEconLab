@@ -2,9 +2,15 @@
 
 **A teacher-scale, reproducible MVP for Economics × Web3 × Trustworthy AI**
 
-[![Reproduce teaching MVP](https://github.com/sunshineluyao/OracleEconLab/actions/workflows/reproduce.yml/badge.svg)](https://github.com/sunshineluyao/OracleEconLab/actions/workflows/reproduce.yml)
+[![Reproduce teaching MVP](https://github.com/Oracle4CEG/OracleEconLab/actions/workflows/reproduce.yml/badge.svg)](https://github.com/Oracle4CEG/OracleEconLab/actions/workflows/reproduce.yml)
 
 OracleEconLab shows students how to turn source-linked protocol records into economically meaningful episodes, governed data, research variables, and visual research questions.
+
+> **Real-release branch:** `real-release-v1.5` adds the reusable collectors,
+> protocol adapters, schemas, and dependency specification for the real-data
+> research release. Large datasets, generated figures, reports, and paper
+> sources are intentionally distributed outside Git. The bundled root data
+> remain the small synthetic fixture used by continuous integration.
 
 > **Evidence boundary:** the bundled five episodes are fictional teaching fixtures. They demonstrate the pipeline and formulas only. They are **not real UMA observations**, not an AI benchmark, and not empirical findings.
 
@@ -34,6 +40,84 @@ The pipeline validates the source registry and 12 raw event records, constructs 
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## Real public-source UMA clean-room benchmark
+
+The `real-release-v1.5` branch also includes a separate real-data entry point
+that does not read the project's curated ledgers. It retrieves five fixed
+public transaction receipts and canonical block headers (four Polygon OOV2
+lifecycle transactions and one Ethereum VotingV2 resolution), verifies four
+deployed runtime-code hashes and three pinned contract-source checksums, then
+reconstructs the economic episode, A/B/C variables, statistics and figure:
+
+```bash
+python -m pip install -e .
+python scripts/case_studies/reproduce_uma_public_rpc_case.py
+```
+
+Generated evidence is written under
+`data/case_studies/uma_public_rpc_reproduction/` and remains intentionally
+ignored by Git. The committed case specification and A/B/C dictionary are
+small machine-readable metadata, not bundled research data. For the validated
+case, proposer and disputer each escrow 750 USDC.e; protocol settlement pays
+the winning disputer 1,000 USDC.e, decomposed into 750 returned principal and
+250 token gain. The configured 5 USDC.e request reward is not mislabeled as a
+paid reward. This is a protocol outcome, not independent factual truth.
+
+## Public-source minimal AI evaluation
+
+The branch also provides a larger clean-room demonstration that starts from a
+committed, label-free registry of 64 historical UMA cases. It retrieves 280
+fixed Polygon/Ethereum transaction receipts and canonical headers, decodes the
+native Polymarket adapter, OOV2, ChildTunnel and DVM events, reconstructs
+actor-level economic outcomes, and evaluates `Accept`, `Investigate`,
+`Challenge`, and `Abstain` decisions using proposal-time evidence only:
+
+```bash
+python scripts/applications/trustworthy_ai/run_public_source_demo.py
+```
+
+The live command requires no API key. Generated raw and processed data are
+written to `data/applications/trustworthy_ai_public_source_demo/` and are
+ignored by Git. For deterministic replay, download the frozen public snapshot
+from the companion Hugging Face dataset and choose an independent output:
+
+```bash
+hf download Oracle4CEG/OracleEconLab-Oracle-Incentives-v1 \
+  public_ai_evidence/public_rpc_records.jsonl.gz \
+  --repo-type dataset --local-dir hf_release
+python scripts/applications/trustworthy_ai/run_public_source_demo.py \
+  --offline \
+  --snapshot hf_release/public_ai_evidence/public_rpc_records.jsonl.gz \
+  --output data/applications/trustworthy_ai_public_source_demo
+```
+
+Maintainers can validate and publish a locally built companion dataset without
+placing credentials in the repository:
+
+```bash
+python scripts/release/publish_huggingface.py --check-only
+hf auth login
+python scripts/release/publish_huggingface.py
+```
+
+The publisher verifies every checksum, scans text and compressed evidence for
+credentials/local paths, creates a public dataset repository, and confirms
+anonymous reads of the uploaded card and metadata.
+
+| Public-demo result | Value |
+|---|---:|
+| Reconstructed Grade-A episodes | 64/64 |
+| Chronological train / validation / test | 44 / 10 / 10 |
+| Test cases | 10 |
+| Calibrated logistic ensemble AUC | 0.375 |
+| Brier score | 0.414 |
+| Automated Accept/Challenge coverage | 0.400 |
+
+The weak predictive result is deliberately retained. This is an executable
+traceability and evaluation demonstration, not evidence that the model should
+operate a production challenge policy. Its endpoint is later UMA protocol
+resolution, not independent factual truth.
 
 ## From source record to research artifact
 
@@ -127,6 +211,14 @@ OracleEconLab/
 ├── outputs/
 │   ├── summary.csv
 │   └── research_questions.csv
-├── src/reproduce.py
+├── schemas/
+│   ├── cross_chain_economic_observation.schema.json
+│   └── economic_variable_dictionary.schema.json
+├── scripts/
+│   ├── applications/
+│   └── case_studies/
+├── src/
+│   ├── reproduce.py
+│   └── oracle_ledger/
 └── tests/test_pipeline.py
 ```

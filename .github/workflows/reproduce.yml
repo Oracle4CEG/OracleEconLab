@@ -12,13 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Reproduce all derived artifacts
         run: python src/reproduce.py
+      - name: Compile real-release source tree
+        run: python -m compileall -q src/oracle_ledger scripts
       - name: Run contract tests
         run: python -m unittest discover -s tests -v
       - name: Require committed outputs to be reproducible
