@@ -64,6 +64,48 @@ the winning disputer 1,000 USDC.e, decomposed into 750 returned principal and
 250 token gain. The configured 5 USDC.e request reward is not mislabeled as a
 paid reward. This is a protocol outcome, not independent factual truth.
 
+## Public-source minimal AI evaluation
+
+The branch also provides a larger clean-room demonstration that starts from a
+committed, label-free registry of 64 historical UMA cases. It retrieves 280
+fixed Polygon/Ethereum transaction receipts and canonical headers, decodes the
+native Polymarket adapter, OOV2, ChildTunnel and DVM events, reconstructs
+actor-level economic outcomes, and evaluates `Accept`, `Investigate`,
+`Challenge`, and `Abstain` decisions using proposal-time evidence only:
+
+```bash
+python scripts/applications/trustworthy_ai/run_public_source_demo.py
+```
+
+The live command requires no API key. Generated raw and processed data are
+written to `data/applications/trustworthy_ai_public_source_demo/` and are
+ignored by Git. For deterministic replay, download the frozen public snapshot
+from the companion Hugging Face dataset and choose an independent output:
+
+```bash
+hf download Oracle4CEG/OracleEconLab-Oracle-Incentives-v1 \
+  public_ai_evidence/public_rpc_records.jsonl.gz \
+  --repo-type dataset --local-dir hf_release
+python scripts/applications/trustworthy_ai/run_public_source_demo.py \
+  --offline \
+  --snapshot hf_release/public_ai_evidence/public_rpc_records.jsonl.gz \
+  --output data/applications/trustworthy_ai_public_source_demo
+```
+
+| Public-demo result | Value |
+|---|---:|
+| Reconstructed Grade-A episodes | 64/64 |
+| Chronological train / validation / test | 44 / 10 / 10 |
+| Test cases | 10 |
+| Calibrated logistic ensemble AUC | 0.375 |
+| Brier score | 0.414 |
+| Automated Accept/Challenge coverage | 0.400 |
+
+The weak predictive result is deliberately retained. This is an executable
+traceability and evaluation demonstration, not evidence that the model should
+operate a production challenge policy. Its endpoint is later UMA protocol
+resolution, not independent factual truth.
+
 ## From source record to research artifact
 
 ```mermaid
