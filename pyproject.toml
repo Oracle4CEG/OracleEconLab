@@ -18,6 +18,10 @@ dependencies = [
   "statsmodels>=0.14",
 ]
 
+[project.optional-dependencies]
+agentic = ["mcp>=1.19,<2"]
+test = ["pytest>=7.4"]
+
 [project.scripts]
 oracle-ledger = "oracle_ledger.__main__:main"
 

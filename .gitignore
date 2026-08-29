@@ -253,3 +253,11 @@ registry/
 *.fdb_latexmk
 figures/**/*.png
 figures/**/*.pdf
+
+# Private project documentation and generated agent-evaluation artifacts.
+# Public release branches contain code only; data and full run traces are
+# distributed through separately reviewed release channels.
+/docs/
+/Results/
+/experiments/**/outputs/
+/experiments/**/runs/
